@@ -1,73 +1,128 @@
-# Alex Morgan — Portfolio (Next.js)
+<div align="center">
 
-A premium, animated personal portfolio built with your requested stack:
-**Next.js (App Router) · React · TypeScript · Tailwind CSS · Framer Motion · Lucide Icons**
+# Atunde Toheeb Ayomide — Portfolio
 
-## Getting started
+**Full-Stack Software Developer · IT Support Specialist · Python & JavaScript Developer · Cybersecurity Learner**
+
+Built from the ground up to feel like the portfolio of a senior engineer — glassmorphism, smooth motion, a dual dark/light theme, and a "systems console" visual identity that ties software, IT support, and security together.
+
+[Live Demo](https://atunde-portfolio-web.vercel.app/) · [GitHub](https://github.com/ceezign)
+
+</div>
+
+---
+
+## ✨ Features
+
+- **Personal brand-first hero** — animated role-title typing effect, a live "status console" widget, and clear calls to action
+- **Dark / light mode** — instant toggle, no flash of unstyled content
+- **Every section a real recruiter looks for** — About, Skills (categorized, animated progress bars), Experience & Education timelines, filterable Projects grid, Services, Certifications, animated stat counters, GitHub activity, Blog, Testimonials, Resume, and a working Contact form
+- **Real, working contact form** — backed by a Next.js API route + [Resend](https://resend.com), with server-side validation, a spam honeypot, and basic rate limiting
+- **Scroll-reveal animations** throughout, powered by Framer Motion
+- **Fully responsive** — desktop, tablet, and mobile
+- **Type-safe & modular** — every section is its own component, all content lives in one typed data file
+
+## 🛠 Tech Stack
+
+| Layer | Choice |
+|---|---|
+| Framework | [Next.js 14](https://nextjs.org/) (App Router) |
+| Language | [TypeScript](https://www.typescriptlang.org/) |
+| UI | [React 18](https://react.dev/) |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) |
+| Animation | [Framer Motion](https://www.framer.com/motion/) |
+| Icons | [Lucide](https://lucide.dev/) |
+| Fonts | Space Grotesk, Inter, JetBrains Mono — self-hosted via [Fontsource](https://fontsource.org/) |
+| Contact form backend | [Resend](https://resend.com) via a Next.js Route Handler |
+
+## 🚀 Getting Started
 
 ```bash
+git clone https://github.com/ceezign/your-repo-name.git
+cd your-repo-name
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Project structure
+## 📁 Project Structure
 
 ```
 app/
-  layout.tsx        Root layout, fonts, metadata
-  page.tsx           Assembles all page sections
-  globals.css         Design tokens (CSS variables) + Tailwind base
-components/           One component per section (Hero, About, Skills, ...)
-  ThemeProvider.tsx    Dark/light theme context (in-memory, class-based)
-  Reveal.tsx           Scroll-reveal wrapper (Framer Motion)
-  Icon.tsx             Dynamic lucide-react icon resolver
+  layout.tsx          Root layout, fonts, page metadata
+  page.tsx             Assembles every section in order
+  globals.css           Design tokens (CSS variables) + Tailwind base
+  api/contact/route.ts   Backend route that sends contact form emails via Resend
+components/            One component per section (Hero, About, Skills, Projects, ...)
+  ThemeProvider.tsx     Dark/light theme context
+  Reveal.tsx             Scroll-reveal animation wrapper
+  Icon.tsx                Dynamic Lucide icon resolver
 hooks/
-  useTypingEffect.ts   Hero role-title typing animation
-  useCountUp.ts        Animated stat counters
+  useTypingEffect.ts    Hero role-title typing animation
+  useCountUp.ts          Animated stat counters
 lib/
-  data.ts              ALL editable content lives here (skills, projects, etc.)
-  types.ts             Shared TypeScript types
+  data.ts               ⭐ All editable content — name, skills, experience,
+                          projects, certifications, testimonials, etc.
+  types.ts               Shared TypeScript types
+public/
+  images/profile.jpg    Profile photo
+  resume/                Downloadable resume PDF
 ```
 
-## Personalizing content
+**To update any content on the site** — your name, skills, jobs, projects, whatever — almost everything lives in **`lib/data.ts`**. Change it there and the whole site updates.
 
-Almost everything you'll want to change lives in **`lib/data.ts`**:
-name/roles, social links, skills & proficiency levels, experience, education,
-projects, services, certifications, stats, GitHub stats, blog posts, and
-testimonials. Update that file and the whole site updates.
+## ✉️ Setting Up the Contact Form
 
-Your name and headline text live directly in `components/Hero.tsx` and
-`app/layout.tsx` (metadata).
+The contact form sends real emails through your own backend route (`app/api/contact/route.ts`) using [Resend](https://resend.com).
 
-## Things to wire up before going live
+1. Sign up free at [resend.com](https://resend.com) — 100 emails/day free, no card required.
+2. Create an **API key** in the dashboard (`re_xxxxxxxxxx`).
+3. Copy the env template:
+   ```bash
+   cp .env.local.example .env.local
+   ```
+4. Add your key:
+   ```
+   RESEND_API_KEY=re_xxxxxxxxxx
+   ```
+5. Restart `npm run dev`.
 
-- **Contact form** (`components/Contact.tsx`) is a static template — connect
-  it to a backend route, or a service like Formspree / EmailJS / Resend.
-- **GitHub section** (`components/GitHubSection.tsx`) currently shows mock
-  contribution/language data. Swap in a real fetch to the GitHub REST API
-  (`https://api.github.com/users/<username>`) — ideally from a server
-  component or API route so your token (if used) stays server-side.
-- **Resume buttons** currently link to `#`. Drop a PDF in `public/` and point
-  the links at it (e.g. `/resume.pdf`).
-- **Profile photo**: replace the placeholder icon in `components/About.tsx`
-  and `Hero.tsx` with a real `next/image` once you have a photo in `public/`.
+This works immediately using Resend's shared sandbox sender — but it can only deliver **to the email address you signed up to Resend with**. Sign up with the same address as your `CONTACT_TO_EMAIL` (defaults to `atundetoheeb1@gmail.com`) and it'll just work.
 
-## Stack notes
+> ⚠️ **Don't** set `CONTACT_FROM_EMAIL` to a personal address like Gmail — Resend requires the *sending* domain to be one you've verified you own, and nobody can verify `gmail.com`. Leave it unset unless you've verified your own domain at [resend.com/domains](https://resend.com/domains).
 
-- **Fonts are self-hosted** via `@fontsource` packages (Space Grotesk, Inter,
-  JetBrains Mono) rather than fetched from Google Fonts at build time. This
-  avoids the slow-start / "aborted request" issue `next/font/google` can hit
-  on flaky or restricted connections — fonts ship as local files with zero
-  runtime network calls.
-- Theming uses a `data-theme` attribute on `<html>` driven by React context —
-  no `localStorage`, so it resets to dark mode on reload by design. Swap in
-  `next-themes` if you want persistence.
-- Animations: Framer Motion handles scroll reveals, the hero card entrance,
-  and the animated skill bars / stat counters. GSAP is included as a
-  dependency if you want to add more elaborate scroll-triggered sequences
-  later (e.g. a hero background animation).
-- Styling is plain Tailwind utility classes reading from CSS variables
-  defined in `globals.css`, so the whole palette (dark **and** light mode)
-  can be restyled from one place.
+Built-in protections: server-side validation, a hidden honeypot field for bots, and a small in-memory rate limit (5 submissions per IP per 10 minutes).
+
+## 🌐 Deployment
+
+Deployed on [Vercel](https://vercel.com) — built by the Next.js team, so it's zero-config and fully supports the API route this project needs.
+
+1. Push this repo to GitHub.
+2. Import it at [vercel.com/new](https://vercel.com/new).
+3. Add environment variables before deploying: `RESEND_API_KEY` (and optionally `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`).
+4. Click **Deploy**. Every future push to `main` redeploys automatically.
+
+## 📋 To-Do / Personalize Before Sharing
+
+- [ ] Swap the preview screenshot above once deployed
+- [ ] Add real testimonials (great source: Fiverr/Upwork 5-star reviews)
+- [ ] Add real blog posts, or remove the Blog section
+- [ ] Add live demo links for projects that are deployed
+- [ ] Verify a custom domain in Resend if you want mail sent from your own domain
+- [ ] Update the `[Live Demo](#)` link at the top of this file once deployed
+
+🔗 Project live on Railway: [Atunde_Poerfolio](https://atunde-portfolio-web.vercel.app/)
+
+## 👨‍💻 Author
+
+Atunde Toheeb Ayomide (Jiggy)  
+📍 Lagos, Nigeria  
+📧 [atundetoheeb1@gmail.com](mailto:atundetoheeb1@gmail.com)  
+🔗 [GitHub](https://github.com/ceezign) | [LinkedIn](https://www.linkedin.com/in/atunde-toheeb-551826313)
+💼 [Website](https://atunde-portfolio-web.vercel.app/)
+---
+
+## 📄 License
+
+MIT — free to use, modify, and share.
